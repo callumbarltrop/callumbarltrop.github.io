@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "jekyll",
+      "runtimeExecutable": "C:\\Ruby33-x64\\bin\\bundle.bat",
+      "runtimeArgs": ["exec", "jekyll", "serve", "--config", "_config.yml,_config.dev.yml", "--livereload", "--port", "4000"],
+      "port": 4000
+    }
+  ]
+}

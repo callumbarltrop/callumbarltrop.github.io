@@ -1,27 +1,19 @@
 source "https://rubygems.org"
 
-# Hello! This is where you manage which Jekyll version is used to run.
-# When you want to use a different version, change it below, save the
-# file and run `bundle install`. Run Jekyll with `bundle exec`, like so:
+# Gems used to preview the site locally. GitHub Pages builds the live site
+# with its own fixed set of gems, so this file only affects local previews.
 #
-#     bundle exec jekyll serve
-#
-# This will help ensure the proper Jekyll version is running.
-# Happy Jekylling!
+#     bundle install
+#     bundle exec jekyll serve --livereload
 
 gem "github-pages", group: :jekyll_plugins
 
-# If you want to use Jekyll native, uncomment the line below.
-# To upgrade, run `bundle update`.
+# Ruby 3+ no longer bundles a web server, which `jekyll serve` needs.
+gem "webrick"
 
-# gem "jekyll"
-
-gem "wdm", "~> 0.1.0" if Gem.win_platform?
-
-# If you have any plugins, put them here!
+# Windows has no built-in timezone database; Jekyll needs one for `timezone:`.
+gem "tzinfo-data", platforms: [:windows]
 group :jekyll_plugins do
-  # gem "jekyll-archives"
   gem "jekyll-feed"
-  gem 'jekyll-sitemap'
-  gem 'hawkins'
+  gem "jekyll-sitemap"
 end

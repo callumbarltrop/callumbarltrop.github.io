@@ -1,0 +1,46 @@
+# Rebuilds the publications list from ORCID and commits it if anything changed.
+# Runs every Monday, whenever the overrides file or script is pushed, and on
+# demand from the Actions tab ("Run workflow").
+name: Update publications
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  push:
+    branches: [master]
+    paths:
+      - _data/publications_overrides.yml
+      - _scripts/update_publications.rb
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-publications
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+
+      - name: Fetch publications from ORCID
+        run: ruby _scripts/update_publications.rb
+
+      - name: Commit changes
+        run: |
+          git add _data/publications.yml
+          if git diff --cached --quiet; then
+            echo "Publications unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update publications from ORCID"
+          git push

@@ -1,0 +1,46 @@
+# Hand-made adjustments to the publications list, which is otherwise built
+# automatically from your ORCID record every week.
+#
+# After editing this file, either push it to GitHub (the list is rebuilt
+# automatically within a few minutes) or run:  ruby _scripts/update_publications.rb
+
+# How your own name is shown (and highlighted) in every author list.
+my_name: C. J. R. Murphy-Barltrop
+
+# Fix how a co-author's name comes out of the journal records ("as fetched": "as wanted").
+rename_authors:
+  "V. M. Santos": "V. Malagon Santos"
+  "J. Wadsworth": "J. L. Wadsworth"
+  "E. B. L. Mackay": "E. Mackay"
+
+# Papers missing from ORCID. Just give the DOI; title, authors, journal and
+# date are looked up automatically.
+add_dois:
+  - 10.1115/1.4065968                 # SPAR model (journal version)
+  - 10.1115/1.4069999                 # Deep learning joint extremes with SPAR (journal version)
+  - 10.48550/arXiv.2406.19936         # Deep learning of multivariate extremes via a geometric representation
+  - 10.17635/lancaster/thesis/1996    # PhD thesis
+
+# Entries on ORCID that should not appear on the website (DOI or exact title).
+hide:
+  - 10.1115/omae2024-130932           # SPAR model (conference version)
+  - 10.1115/omae2025-155197           # Deep learning SPAR (conference version)
+  - 10.5194/egusphere-egu23-8874      # EGU 2023 conference abstract
+
+# Change what is shown for a paper, keyed by DOI. Any of: note, title, venue,
+# date, url. A note is a short label such as "Under review".
+edit:
+  10.48550/arXiv.2406.19936:
+    note: Under review
+  10.17635/lancaster/thesis/1996:
+    date: 2023-06-07                  # the DOI record only gives the year
+
+# Papers with no DOI at all, written out by hand. Example:
+# manual:
+#   - title: "Paper title"
+#     authors: ["C. J. R. Murphy-Barltrop", "A. N. Other"]
+#     venue: "Journal name"
+#     date: 2026-01-31
+#     url: "https://..."
+#     note: "Under review"
+manual: []
